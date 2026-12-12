@@ -1,0 +1,5 @@
+$ dart analyze
+Analyzing dart_lb2...
+No issues found!
+
+Exit code: 0

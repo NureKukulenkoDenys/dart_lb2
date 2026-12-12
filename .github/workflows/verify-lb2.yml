@@ -1,0 +1,25 @@
+name: Dart Lab 2 verification
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: stable
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pymupdf pillow
+      - run: python tools/verify_and_report.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lab2-verification
+          path: |
+            docs/verification/
+            Dart_LB2_verified.pdf
+          if-no-files-found: warn

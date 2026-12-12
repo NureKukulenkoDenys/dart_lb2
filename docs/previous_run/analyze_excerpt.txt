@@ -1,0 +1,6 @@
+> dart analyze
+Analyzing dart_lb2...
+
+   info • lib\album.dart:3:11 • Missing documentation for a public member. Try adding documentation for the member. • public_member_api_docs
+
+43 issues found.

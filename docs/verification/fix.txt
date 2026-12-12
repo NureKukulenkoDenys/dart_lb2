@@ -1,0 +1,5 @@
+$ dart fix --dry-run
+Computing fixes in dart_lb2 (dry run)...
+Nothing to fix!
+
+Exit code: 0

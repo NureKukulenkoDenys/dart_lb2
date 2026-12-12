@@ -2,6 +2,7 @@ import 'package:music_album_catalog/album.dart';
 import 'package:music_album_catalog/album_extensions.dart';
 import 'package:test/test.dart';
 
+/// Запускає модульні тести моделі альбому.
 void main() {
   const csv = 'Nirvana;Nevermind;1991;DGC;12;49';
 
@@ -12,7 +13,6 @@ void main() {
     expect(album.trackCount, 12);
     expect(album.duration, const Duration(minutes: 49));
   });
-
   test('fromCsv rejects incorrect columns and non-integer values', () {
     expect(() => Album.fromCsv('bad;row'), throwsFormatException);
     expect(
@@ -27,7 +27,6 @@ void main() {
       throwsRangeError,
     );
   });
-
   test('value equality and matching hashCode deduplicate Set', () {
     final a = Album.fromCsv(csv);
     final b = Album.fromCsv(csv);
@@ -43,7 +42,6 @@ void main() {
   test('computed duration per track is correct', () {
     expect(Album.fromCsv(csv).averageTrackDuration.inSeconds, 245);
   });
-
   test('extension removes redundant spaces', () {
     expect('  The   Wall  '.asCatalogTitle, 'The Wall');
   });

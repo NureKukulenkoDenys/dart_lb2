@@ -1,5 +1,6 @@
 .dart_tool/
-build/
 .packages
-.pub/
+build/
 coverage/
+__pycache__/
+.venv/

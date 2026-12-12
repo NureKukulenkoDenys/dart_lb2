@@ -3,9 +3,9 @@ import 'package:music_album_catalog/album_stats.dart';
 import 'package:music_album_catalog/repository.dart';
 import 'package:test/test.dart';
 
+/// Запускає модульні тести сховища і статистики.
 void main() {
   const csv = 'Nirvana;Nevermind;1991;DGC;12;49';
-
   test('Repository<Album> supports typed lookup and filtering', () {
     final repository = Repository<Album>();
     final album = Album.fromCsv(csv);
@@ -15,7 +15,6 @@ void main() {
     expect(repository.findById('missing'), isNull);
     expect(repository.all.length, 1);
   });
-
   test('records and guarded object patterns give expected values', () {
     final albums = <Album>[
       Album.fromCsv(csv),

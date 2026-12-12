@@ -1,0 +1,2 @@
+> dart test --reporter expanded
+.dart_tool\package_config.json did not contain its own root package

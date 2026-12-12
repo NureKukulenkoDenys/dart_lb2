@@ -1,0 +1,5 @@
+$ dart format .
+Formatted lib\album.dart
+Formatted 11 files (1 changed) in 0.02 seconds.
+
+Exit code: 0

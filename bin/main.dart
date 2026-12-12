@@ -11,27 +11,22 @@ void main() {
     'Nirvana;Nevermind;1991;DGC;12;49',
     'Daft Punk;Discovery;2001;Virgin;14;60',
   ];
-
   final catalog = Repository<Album>();
   for (final line in source) {
     catalog.add(Album.fromCsv(line));
   }
-
   for (final album in catalog.all) {
     print(album);
     print('Класифікація: ${classifyAlbum(album)}');
     print('Трек у середньому: ${album.averageTrackDuration.inSeconds} с');
   }
-
   final (:count, :totalTracks, :totalDuration) = summarizeAlbums(catalog.all);
   print('Альбомів: $count; треків: $totalTracks');
   print('Загальна тривалість: ${totalDuration.inMinutes} хв');
-
   final filtered = catalog.where((album) => album.year >= 1990);
   print('Після 1990 року: ${filtered.length}');
-  print('Назва: ${'  The   Wall  '.asCatalogTitle}');
+  print('Назва: ${' The Wall '.asCatalogTitle}');
   print('Жанр: ${MusicGenre.rock.recommendation}');
-
   final editions = <AlbumEdition>[
     const StudioEdition(),
     const LiveEdition('Київ'),
@@ -44,7 +39,6 @@ void main() {
       print(edition.playlistBadge);
     }
   }
-
   final first = Album.fromCsv(source.first);
   final second = Album.fromCsv(source.first);
   print('Два однакові об’єкти в Set: ${<Album>{first, second}.length}');
